@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- Updated `cookie` to 0.18.3 (RUSTSEC-2026-0594), `curve25519-dalek` to 5.1.0
+  (RUSTSEC-2026-0620) and `url` to 2.5.9 (RUSTSEC-2026-0592). EasyDecoy
+  doesn't use the affected `cookie` and `url` functions, and its packages
+  aren't built with the affected AVX-512 code.
+
 ## [0.2.1] — 2026-11-18
 
 ### Added
