@@ -15,7 +15,8 @@ site_url: https://easydecoy.easysys.io/
 site_description: Decoy network services that record every connection, so you know when someone is inside your network. A single Rust binary.
 repo_url: https://github.com/easysysio/EasyDecoy
 repo_name: easysysio/EasyDecoy
-copyright: MIT licensed · part of the EasySYS suite
+copyright: >
+  MIT licensed · part of the EasySYS suite · Contact <a href="mailto:support@easysys.io">support@easysys.io</a>
 
 nav:
   - Home: index.md
@@ -107,5 +108,5 @@ extra:
 extra_css:
   # Bump ?v= whenever a stylesheet changes so browsers fetch the new file
   # instead of serving a cached copy.
-  - stylesheets/easysys.css?v=1
+  - stylesheets/easysys.css?v=2
   - stylesheets/easydecoy.css?v=1
