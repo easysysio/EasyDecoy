@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- Updated `serde_json` to 1.0.157 (RUSTSEC-2026-0649, RUSTSEC-2026-0650,
+  RUSTSEC-2026-0659). EasyDecoy only parses JSON it wrote itself, where a
+  client's input is never more than an escaped string value, and never uses
+  `RawValue` or maps with `bool` keys. Also updated `serde` to 1.0.230 and
+  `pin-project-lite` to 0.2.19, whose earlier versions were yanked.
+
 ## [0.2.2] — 2026-12-01
 
 ### Security
