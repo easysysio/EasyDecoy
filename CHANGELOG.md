@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- Updated `p521` to 0.14.1 (RUSTSEC-2026-0662) and `ecdsa` to 0.17.1; the
+  versions they replace were both yanked. The flaw can leak a P-521 private
+  key used to sign; the SSH decoy signs only with its Ed25519 host key, and P-521 keys
+  offered by clients are fingerprinted and refused, never used to sign. No key
+  needs replacing.
+
 ## [0.2.3] — 2026-12-09
 
 ### Security
