@@ -23,3 +23,5 @@ target
 # Built documentation site — mkdocs build output
 /site/
 /easydecoy.db*
+# Material privacy plugin downloads
+.cache/

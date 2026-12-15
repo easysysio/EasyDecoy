@@ -16,7 +16,8 @@ site_description: Decoy network services that record every connection, so you kn
 repo_url: https://github.com/easysysio/EasyDecoy
 repo_name: easysysio/EasyDecoy
 copyright: >
-  MIT licensed · part of the EasySYS suite · Contact <a href="mailto:support@easysys.io">support@easysys.io</a>
+  MIT licensed · part of the EasySYS suite · Contact <a href="mailto:support@easysys.io">support@easysys.io</a> ·
+  <a href="https://easysys.io/privacy/">Privacy</a>
 
 nav:
   - Home: index.md
@@ -92,6 +93,9 @@ markdown_extensions:
 plugins:
   - search
   - glightbox
+  # Serves the fonts and other external assets from this site, downloaded at
+  # build time, so visitors' browsers don't contact Google Fonts or CDNs.
+  - privacy
 
 extra:
   # No analytics yet. To count visits as EasyWAF's site does, add an
