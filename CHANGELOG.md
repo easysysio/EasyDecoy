@@ -14,6 +14,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   key used to sign; the SSH decoy signs only with its Ed25519 host key, and P-521 keys
   offered by clients are fingerprinted and refused, never used to sign. No key
   needs replacing.
+- Updated `russh`, the SSH decoy's protocol library, to 0.67, which no longer
+  depends on `chrono` (unmaintained, RUSTSEC-2026-0543). `cargo audit` reports
+  nothing. The decoy keeps its host key and records the same events; it no
+  longer offers the Diffie-Hellman groups 15 to 18, which are costly to
+  compute for a client that hasn't logged in.
 
 ## [0.2.3] — 2026-12-09
 

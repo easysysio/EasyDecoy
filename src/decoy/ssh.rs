@@ -34,7 +34,7 @@ use anyhow::{Context, Result};
 use rand::RngCore;
 use russh::keys::ssh_key::LineEnding;
 use russh::keys::ssh_key::private::Ed25519Keypair;
-use russh::keys::{HashAlg, PrivateKey};
+use russh::keys::{Algorithm, EcdsaCurve, HashAlg, PrivateKey};
 use russh::server::{self, Auth, PublicKeyOffer};
 use russh::{MethodKind, MethodSet, SshId};
 use sqlx::SqlitePool;
@@ -54,6 +54,20 @@ const FAIL_DELAY: Duration = Duration::from_secs(2);
 const MAX_USERNAME: usize = 128;
 const MAX_VERSION: usize = 255;
 
+// The key types the server says it accepts ("server-sig-algs"). A client only
+// offers a key of a type listed here, so this decides which keys are recorded.
+// Spelled out because russh leaves RSA off its own list when built without the
+// rsa crate, which only checking a signature needs: no key gets that far here.
+const KEY_TYPES: &[Algorithm] = &[
+    Algorithm::Ed25519,
+    Algorithm::Ecdsa { curve: EcdsaCurve::NistP256 },
+    Algorithm::Ecdsa { curve: EcdsaCurve::NistP384 },
+    Algorithm::Ecdsa { curve: EcdsaCurve::NistP521 },
+    Algorithm::Rsa { hash: Some(HashAlg::Sha512) },
+    Algorithm::Rsa { hash: Some(HashAlg::Sha256) },
+    Algorithm::Rsa { hash: None },
+];
+
 const META_HOST_KEY: &str = "ssh_host_key";
 
 pub struct Ssh {
@@ -62,22 +76,21 @@ pub struct Ssh {
 
 impl Ssh {
     pub fn new(settings: &SshSettings, host_key: PrivateKey, idle: Duration) -> Self {
-        let config = server::Config {
-            // clean() keeps a line break in the version from ending the line
-            // early (the GUI refuses one, but the setting could be older).
-            server_id: SshId::Standard(format!("SSH-2.0-{}", clean(&settings.version, 200)).into()),
-            methods: methods(),
-            // The handler takes its own time to refuse a password; a key or
-            // the "none" probe OpenSSH starts with is refused at once.
-            auth_rejection_time: Duration::ZERO,
-            auth_rejection_time_initial: Some(Duration::ZERO),
-            keys: vec![host_key],
-            max_auth_attempts: MAX_ATTEMPTS,
-            // Silence for this long ends the session, as on the other decoys.
-            inactivity_timeout: Some(idle),
-            nodelay: true,
-            ..Default::default()
-        };
+        let mut config = server::Config::default();
+        // clean() keeps a line break in the version from ending the line
+        // early (the GUI refuses one, but the setting could be older).
+        config.server_id = SshId::Standard(format!("SSH-2.0-{}", clean(&settings.version, 200)).into());
+        config.methods = methods();
+        // The handler takes its own time to refuse a password; a key or
+        // the "none" probe OpenSSH starts with is refused at once.
+        config.auth_rejection_time = Duration::ZERO;
+        config.auth_rejection_time_initial = Some(Duration::ZERO);
+        config.keys = vec![host_key];
+        config.preferred.key = KEY_TYPES.into();
+        config.max_auth_attempts = MAX_ATTEMPTS;
+        // Silence for this long ends the session, as on the other decoys.
+        config.inactivity_timeout = Some(idle);
+        config.nodelay = true;
         Self { config: Arc::new(config) }
     }
 }
@@ -327,6 +340,9 @@ mod tests {
 
         let config = Arc::new(russh::client::Config::default());
         let mut client = russh::client::connect(config, addr, Trusting).await.unwrap();
+        // RSA is announced: OpenSSH doesn't offer a key of a type that isn't,
+        // and the decoy would never see it.
+        assert_eq!(client.best_supported_rsa_hash().await.unwrap(), Some(Some(HashAlg::Sha512)));
         let tried = client.authenticate_password("root", "hunter2").await.unwrap();
         assert!(matches!(tried, AuthResult::Failure { .. }));
         // Still offered after a wrong one, so a client asks again.

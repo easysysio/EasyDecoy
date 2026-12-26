@@ -62,8 +62,12 @@ sha2 = "0.10"
 # ring rather than the default aws-lc-rs, as for the GUI's TLS; no `rsa`
 # feature (the rsa crate has RUSTSEC-2023-0071), so the decoy's host key is
 # Ed25519. Clients' RSA keys are still recorded: a key is refused when it is
-# offered, before there is a signature to check.
-russh = { version = "0.65", default-features = false, features = ["ring"] }
+# offered, before there is a signature to check. The other features are the
+# algorithms a stock OpenSSH server offers, and the ECDSA keys clients have.
+# 0.66 at least: before it, russh-util listed chrono (RUSTSEC-2026-0543).
+russh = { version = "0.67.1", default-features = false, features = [
+    "ring", "cipher-aes-ctr", "cipher-aes-gcm", "kex-dh", "kex-mlkem", "key-ecdsa",
+] }
 
 # Build-time code (proc macros, build scripts) is not stripped. On macOS 27.2,
 # `strip` leaves sqlx's macro library in a state dyld refuses to load
