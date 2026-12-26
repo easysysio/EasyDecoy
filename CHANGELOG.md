@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.4] — 2026-12-26
+
 ### Security
 
 - Updated `p521` to 0.14.1 (RUSTSEC-2026-0662) and `ecdsa` to 0.17.1; the
