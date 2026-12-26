@@ -6,7 +6,7 @@ authors = ["Yariv Hakim"]
 description = "EasyDecoy - decoy network services that detect intruders"
 license = "MIT"
 repository = "https://github.com/easysysio/EasyDecoy"
-homepage = "https://github.com/easysysio/EasyDecoy"
+homepage = "https://easydecoy.easysys.io"
 
 [[bin]]
 name = "easydecoy"

@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The packages give <https://easydecoy.easysys.io> as their homepage, rather
+  than the GitHub repository.
+
 ## [0.2.4] — 2026-12-26
 
 ### Security
