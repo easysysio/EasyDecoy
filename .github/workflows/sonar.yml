@@ -1,0 +1,44 @@
+# SonarQube Cloud analysis of every push to main and every pull request, and by
+# hand from the Actions tab. It replaces SonarQube Cloud's Automatic Analysis,
+# which last scanned EasyDecoy on 2026-12-19: run here, a scan that fails shows
+# up as a failed check. Separate from release.yml, so it never holds up a
+# release.
+#
+# Automatic Analysis must be off (SonarQube Cloud: Administration, Analysis
+# Method): SonarQube Cloud refuses this scan while it is on. The token is the
+# repository secret SONAR_TOKEN; what is scanned is in sonar-project.properties.
+name: SonarQube Cloud
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+
+# Every action is pinned to a full commit, as in release.yml.
+permissions:
+  contents: read
+
+concurrency:
+  group: sonar-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sonar:
+    name: SonarQube Cloud
+    # A pull request from a fork gets no secrets, so it cannot be scanned.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          # The whole history, so SonarQube Cloud can tell new code from old.
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: SonarQube scan
+        uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
