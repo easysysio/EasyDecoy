@@ -7,7 +7,7 @@
   {% elif d.state == "starting" %}<span class="badge text-bg-secondary">Starting</span>
   {% else %}<span class="badge text-bg-secondary">Off</span>{% endif %}
 {% endmacro %}
-{% macro ranked(title, rows, empty, link) %}
+{% macro ranked(title, column, rows, empty, link) %}
 <div class="card h-100">
   <div class="card-body">
     <div class="section-title mb-3">{{ title }}</div>
@@ -16,6 +16,12 @@
     {% else %}
     {% set top = rows | first %}
     <table class="table table-sm mb-0">
+      {# The card's title says it all on screen; the headers are for screen readers. #}
+      <thead><tr>
+        <th class="p-0 border-0"><span class="visually-hidden">{{ column }}</span></th>
+        <th class="p-0 border-0"><span class="visually-hidden">Compared with the top one</span></th>
+        <th class="p-0 border-0"><span class="visually-hidden">Count</span></th>
+      </tr></thead>
       <tbody>
       {% for r in rows %}
         <tr>
@@ -91,9 +97,9 @@
 
 
 <div class="row g-3 mb-4">
-  <div class="col-lg-4">{{ self::ranked(title="Top sources", rows=summary.top_sources, empty="No connections yet.", link="src") }}</div>
-  <div class="col-lg-4">{{ self::ranked(title="Top usernames tried", rows=summary.top_usernames, empty="No login attempts yet.", link="q") }}</div>
-  <div class="col-lg-4">{{ self::ranked(title="Top HTTP paths", rows=summary.top_paths, empty="No HTTP requests yet.", link="q") }}</div>
+  <div class="col-lg-4">{{ self::ranked(title="Top sources", column="Source", rows=summary.top_sources, empty="No connections yet.", link="src") }}</div>
+  <div class="col-lg-4">{{ self::ranked(title="Top usernames tried", column="Username", rows=summary.top_usernames, empty="No login attempts yet.", link="q") }}</div>
+  <div class="col-lg-4">{{ self::ranked(title="Top HTTP paths", column="Path", rows=summary.top_paths, empty="No HTTP requests yet.", link="q") }}</div>
 </div>
 
 <div class="card">

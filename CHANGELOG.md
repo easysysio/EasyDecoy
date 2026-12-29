@@ -11,6 +11,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The packages give <https://easydecoy.easysys.io> as their homepage, rather
   than the GitHub repository.
+- The sign-in and first-run pages no longer put the cursor in a field by
+  themselves, which can make a screen reader skip the top of the page.
+
+### Fixed
+
+- The dashboard's three "Top" tables have column headers for screen readers.
+- The GUI's own certificate files are read without blocking other work.
+
+### Security
+
+- The release workflow pins every action to a full commit, and only the job
+  that publishes the release can write to the repository.
 
 ## [0.2.4] — 2026-12-26
 

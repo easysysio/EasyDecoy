@@ -31,8 +31,8 @@ pub struct Pem {
 pub async fn load(db: &SqlitePool, config: &Config, gui: SocketAddr) -> Result<Pem> {
     let (cert_path, key_path) = (config.gui_cert.trim(), config.gui_key.trim());
     if !cert_path.is_empty() {
-        let cert = std::fs::read_to_string(cert_path).with_context(|| format!("reading gui_cert {cert_path}"))?;
-        let key = std::fs::read_to_string(key_path).with_context(|| format!("reading gui_key {key_path}"))?;
+        let cert = tokio::fs::read_to_string(cert_path).await.with_context(|| format!("reading gui_cert {cert_path}"))?;
+        let key = tokio::fs::read_to_string(key_path).await.with_context(|| format!("reading gui_key {key_path}"))?;
         return Ok(Pem { cert, key, source: cert_path.to_string() });
     }
 

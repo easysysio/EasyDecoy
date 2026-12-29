@@ -98,7 +98,7 @@
     // Times are stored and sent in UTC; show them in the browser's time zone.
     document.querySelectorAll('[data-utc]').forEach(function (el) {
       var d = new Date(el.dataset.utc);
-      if (isNaN(d)) return;
+      if (Number.isNaN(d.getTime())) return;
       el.textContent = el.dataset.style === 'short'
         ? d.toLocaleString([], { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
         : d.toLocaleString();
@@ -114,7 +114,7 @@
                     : d.toLocaleDateString([], { month: '2-digit', day: '2-digit' });
       };
       chart.querySelectorAll('[data-ts]').forEach(function (el) {
-        var label = fmt(parseInt(el.dataset.ts, 10));
+        var label = fmt(Number.parseInt(el.dataset.ts, 10));
         if (el.classList.contains('xl')) { el.textContent = label; }
         else { el.title = label + ' — ' + el.dataset.events + ' events, ' + el.dataset.logins + ' login attempts'; }
       });

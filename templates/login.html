@@ -39,10 +39,10 @@
         <form method="post" action="{% if setup %}/setup{% else %}/login{% endif %}">
           <label class="form-label small" for="username">Username</label>
           <input id="username" name="username" class="form-control mb-3" value="{{ username }}" required
-                 maxlength="64" autocomplete="username" {% if not setup %}autofocus{% endif %}>
+                 maxlength="64" autocomplete="username">
           <label class="form-label small" for="password">Password</label>
           <input id="password" name="password" type="password" class="form-control mb-3" required
-                 {% if setup %}minlength="{{ min_password }}" autofocus autocomplete="new-password"{% else %}autocomplete="current-password"{% endif %}>
+                 {% if setup %}minlength="{{ min_password }}" autocomplete="new-password"{% else %}autocomplete="current-password"{% endif %}>
           {% if setup %}
           <label class="form-label small" for="confirm">Password again</label>
           <input id="confirm" name="confirm" type="password" class="form-control mb-1" required
